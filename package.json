@@ -1,0 +1,32 @@
+{
+  "name": "lettuce",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GitHub for Figma — track your design progress, streaks, and pinned projects.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "seed": "tsx scripts/seed.ts",
+    "plugin:build": "tsx scripts/build-plugin.ts"
+  },
+  "dependencies": {
+    "geist": "^1.7.2",
+    "next": "^14.2.35",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "1.100.2",
+    "@types/node": "20.14.10",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "autoprefixer": "10.4.19",
+    "esbuild": "0.23.0",
+    "postcss": "8.4.39",
+    "tailwindcss": "3.4.6",
+    "tsx": "4.16.2",
+    "typescript": "5.5.3"
+  }
+}

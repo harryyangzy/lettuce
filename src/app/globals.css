@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* From Figma file */
+  --lettuce: #3a553b;
+  --green: #389a1a;
+  --green-bright: #87e03e;
+  --green-pale: #f0ffe4;
+  --text: #313131;
+  --muted: #626262;
+  --border: #e4e4e4;
+  --border-light: #e2e2e2;
+  --bg: #ffffff;
+  --bg-subtle: #f6f8fa;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.font-brand {
+  font-family: var(--font-aeonik), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.05em;
+}
+
+/* Contribution graph cells */
+.cell {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 2px;
+  outline: 1px solid rgba(27, 31, 35, 0.06);
+  outline-offset: -1px;
+}
+
+.tab-active {
+  border-bottom: 2px solid #fd8c73;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: #fff;
+  border: 1px solid rgba(27, 31, 35, 0.15);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 5px 16px;
+}
+
+.btn-primary:hover {
+  background: #2d7a14;
+}
+
+.btn-secondary {
+  background: var(--bg-subtle);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 5px 16px;
+}
+
+.btn-secondary:hover {
+  background: #eef1f4;
+  border-color: #d0d7de;
+}

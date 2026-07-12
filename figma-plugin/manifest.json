@@ -1,0 +1,13 @@
+{
+  "name": "lettuce",
+  "id": "lettuce-sync-mvp",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["http://localhost:3000", "https://*.vercel.app"],
+    "reasoning": "Sync layer activity to your lettuce profile."
+  }
+}
