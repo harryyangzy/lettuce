@@ -90,12 +90,51 @@ export async function getFileMeta(
   return { name: data.name, thumbnailUrl: data.thumbnailUrl };
 }
 
-/** Build the public embed URL for a Figma file/frame. */
+/** Normalize node id for Figma URLs (35:2 → 35-2). */
+export function normalizeNodeId(nodeId?: string): string | undefined {
+  if (!nodeId) return undefined;
+  return nodeId.replace(/:/g, "-");
+}
+
+/** Node id for the REST API (35-2 → 35:2). */
+export function apiNodeId(nodeId?: string): string | undefined {
+  if (!nodeId) return undefined;
+  return nodeId.replace(/-/g, ":");
+}
+
+/** Build the embed URL for a Figma file/frame (Embed Kit 2.0). */
 export function embedUrl(fileKey: string, nodeId?: string): string {
-  const fileUrl = `https://www.figma.com/design/${fileKey}/lettuce${
-    nodeId ? `?node-id=${encodeURIComponent(nodeId)}` : ""
+  const params = new URLSearchParams({ "embed-host": "lettuce" });
+  const normalized = normalizeNodeId(nodeId);
+  if (normalized) params.set("node-id", normalized);
+  return `https://embed.figma.com/design/${fileKey}?${params.toString()}`;
+}
+
+/** Deep link to open a file in Figma. */
+export function figmaFileUrl(
+  fileKey: string,
+  fileName: string,
+  nodeId?: string,
+): string {
+  const slug = encodeURIComponent(fileName) || "file";
+  const normalized = normalizeNodeId(nodeId);
+  return `https://www.figma.com/design/${fileKey}/${slug}${
+    normalized ? `?node-id=${normalized}` : ""
   }`;
-  return `https://www.figma.com/embed?embed_host=lettuce&url=${encodeURIComponent(
-    fileUrl,
-  )}`;
+}
+
+/** Rendered PNG thumbnail via the Figma REST API. */
+export async function getNodeThumbnail(
+  token: string,
+  fileKey: string,
+  nodeId?: string,
+): Promise<string | null> {
+  const ids = apiNodeId(nodeId) || "0:1";
+  const res = await fetch(
+    `${API}/images/${fileKey}?ids=${encodeURIComponent(ids)}&format=png&scale=1`,
+    { headers: { Authorization: `Bearer ${token}` } },
+  );
+  if (!res.ok) return null;
+  const data = (await res.json()) as { images: Record<string, string | null> };
+  return data.images[ids] ?? null;
 }

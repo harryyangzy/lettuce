@@ -17,6 +17,7 @@ export const DEMO_PROJECTS: PinnedProject[] = [
     subtitle: "Identity & design system",
     fileKey: "b4sRoChYnosplppfbPSsj3",
     nodeId: "35:2",
+    thumbnailUrl: "/previews/brand.png",
   },
   {
     id: "p2",
@@ -25,6 +26,7 @@ export const DEMO_PROJECTS: PinnedProject[] = [
     subtitle: "iOS home screen concepts",
     fileKey: "b4sRoChYnosplppfbPSsj3",
     nodeId: "23:5",
+    thumbnailUrl: "/previews/timedash.png",
   },
   {
     id: "p3",
@@ -32,6 +34,7 @@ export const DEMO_PROJECTS: PinnedProject[] = [
     name: "ASCII Plugin",
     subtitle: "Figma plugin explorations",
     fileKey: "b4sRoChYnosplppfbPSsj3",
+    thumbnailUrl: "/previews/ascii.png",
   },
   {
     id: "p4",
@@ -39,6 +42,7 @@ export const DEMO_PROJECTS: PinnedProject[] = [
     name: "A Designer's Life",
     subtitle: "Editorial layout study",
     fileKey: "b4sRoChYnosplppfbPSsj3",
+    thumbnailUrl: "/previews/editorial.png",
   },
 ];
 

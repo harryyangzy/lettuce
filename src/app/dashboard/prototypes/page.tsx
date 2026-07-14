@@ -6,6 +6,7 @@ import {
   DEMO_USER,
   generateDemoActivity,
 } from "@/lib/demo";
+import { enrichProjectsWithThumbnails } from "@/lib/projects";
 import { getSession } from "@/lib/session";
 import { getActivity, getProjects, getUser } from "@/lib/store";
 import {
@@ -46,6 +47,8 @@ export default async function PrototypesPage() {
     if (activity.length === 0) activity = generateDemoActivity(user.id);
     achievements = DEMO_ACHIEVEMENTS;
   }
+
+  projects = await enrichProjectsWithThumbnails(projects, session.figmaToken);
 
   const { weeks, monthLabels } = buildHeatmap(activity);
   const stats = {
