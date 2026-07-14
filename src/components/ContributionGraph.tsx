@@ -58,7 +58,7 @@ export function ContributionGraph({
           {LEVEL_COLORS.slice(1).map((c) => (
             <span
               key={c}
-              className="h-[10px] w-[10px] rounded-[2px]"
+              className="h-[10px] w-[10px] rounded-full"
               style={{ backgroundColor: c }}
             />
           ))}
